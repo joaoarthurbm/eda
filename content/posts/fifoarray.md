@@ -195,20 +195,19 @@ Perceba que estamos tratando o array de forma circular. Dessa maneira, não prec
 
 ```java
     public void addLast(String element) {
-        // toda adição deve aumentar o número de elementos, exceto
-        // se já estiver cheio.
-        if (!isFull())
-            this.size += 1;
-    
-        // na primeira adição, ambos vão para o índice 0.
-        if (isEmpty())
-            this.head = 0;
-        
         // se já estiver cheio, precisamos andar com head para liberar o espaço;
         // e não acrescentamos em size porque não houve aumento de elementos.
-        if (isFull())
+        if (isFull()) {
             this.head = (this.head + 1) % this.fila.length;
-        
+        } else {
+            // na primeira adição, ambos vão para o índice 0.
+            if (isEmpty())
+                this.head = 0;
+
+            // toda adição deve aumentar o número de elementos.
+            this.size += 1;
+        }
+
         // incrementa tail e adiciona o novo elemento
         this.tail = (this.tail + 1) % this.fila.length;
         this.fila[tail] = element;
